@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book Appointment | Élan Luxe Salon & Spa</title>
+
+<meta name="description" content="Book luxury salon, spa, hair and bridal appointments online at Élan Luxe Salon & Spa.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+:root{
+--beige:#D8C3A5;
+--white:#FAF7F2;
+--cream:#F5ECE3;
+--brown:#8B6B61;
+--dark:#2E2A27;
+--gold:#C6A77D;
+--shadow:0 20px 50px rgba(0,0,0,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--white);
+color:var(--dark);
+overflow-x:hidden;
+}
+
+h1,h2,h3,h4{
+font-family:'Cormorant Garamond',serif;
+}
+
+.container{
+width:90%;
+max-width:1400px;
+margin:auto;
+}
+
+section{
+padding:110px 0;
+}
+
+a{
+text-decoration:none;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:22px 0;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(16px);
+z-index:999;
+transition:0.4s;
+}
+
+.navbar.scrolled{
+background:white;
+box-shadow:0 5px 30px rgba(0,0,0,0.06);
+}
+
+.nav-wrapper{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:38px;
+font-weight:700;
+color:var(--dark);
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.nav-links a{
+color:var(--dark);
+position:relative;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:1px;
+background:var(--dark);
+transition:0.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.call-btn{
+padding:14px 24px;
+border-radius:50px;
+background:var(--dark);
+color:white;
+font-size:14px;
+}
+
+.mobile-menu{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+height:65vh;
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.4)),
+url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1974&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero-content{
+max-width:850px;
+}
+
+.hero span{
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:14px;
+}
+
+.hero h1{
+font-size:82px;
+line-height:1;
+margin:25px 0;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.9;
+}
+
+/* BOOKING */
+
+.booking-wrapper{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.booking-image{
+position:relative;
+overflow:hidden;
+border-radius:35px;
+box-shadow:var(--shadow);
+}
+
+.booking-image img{
+width:100%;
+height:760px;
+object-fit:cover;
+transition:0.7s;
+}
+
+.booking-image:hover img{
+transform:scale(1.06);
+}
+
+.booking-form{
+background:white;
+padding:50px;
+border-radius:35px;
+box-shadow:var(--shadow);
+}
+
+.booking-form h2{
+font-size:56px;
+margin-bottom:15px;
+}
+
+.booking-form p{
+color:#666;
+line-height:1.8;
+margin-bottom:35px;
+}
+
+.input-group{
+margin-bottom:20px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+width:100%;
+padding:18px;
+border:none;
+outline:none;
+background:var(--cream);
+border-radius:18px;
+font-size:15px;
+color:var(--dark);
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+.btn{
+display:inline-block;
+padding:16px 34px;
+border:none;
+border-radius:50px;
+background:var(--dark);
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.btn:hover{
+background:var(--brown);
+transform:translateY(-4px);
+}
+
+.whatsapp-btn-form{
+display:inline-flex;
+align-items:center;
+gap:10px;
+margin-left:15px;
+background:#25D366;
+}
+
+.whatsapp-btn-form:hover{
+background:#1ebc59;
+}
+
+/* SUCCESS POPUP */
+
+.popup{
+position:fixed;
+top:30px;
+right:30px;
+background:var(--dark);
+color:white;
+padding:18px 28px;
+border-radius:18px;
+opacity:0;
+pointer-events:none;
+transition:0.4s;
+z-index:9999;
+}
+
+.popup.active{
+opacity:1;
+}
+
+/* FOOTER */
+
+footer{
+background:#1f1b19;
+color:white;
+padding:90px 0 30px;
+margin-top:100px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer-col h3{
+font-size:28px;
+margin-bottom:20px;
+}
+
+.footer-col a{
+display:block;
+color:#ccc;
+margin-bottom:10px;
+}
+
+.footer-col p{
+line-height:1.8;
+color:#ccc;
+}
+
+.footer-bottom{
+text-align:center;
+padding-top:25px;
+border-top:1px solid rgba(255,255,255,0.1);
+color:#999;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp-float{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:30px;
+z-index:999;
+}
+
+/* ANIMATION */
+
+.fade-up{
+opacity:0;
+transform:translateY(40px);
+transition:1s ease;
+}
+
+.fade-up.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.booking-wrapper{
+grid-template-columns:1fr;
+}
+
+.booking-image img{
+height:500px;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+position:fixed;
+top:90px;
+right:-100%;
+width:300px;
+height:100vh;
+background:white;
+flex-direction:column;
+padding:50px 40px;
+transition:0.4s;
+}
+
+.nav-links.active{
+right:0;
+}
+
+.mobile-menu{
+display:block;
+}
+
+.call-btn{
+display:none;
+}
+
+.hero h1{
+font-size:54px;
+}
+
+.booking-form{
+padding:35px 25px;
+}
+
+.booking-form h2{
+font-size:42px;
+}
+
+.whatsapp-btn-form{
+margin-top:15px;
+margin-left:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="container nav-wrapper">
+
+<a href="index.html" class="logo">
+Élan Luxe
+</a>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="booking.html">Booking</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+<a href="tel:+916296530026" class="call-btn">
++91 6296530026
+</a>
+
+<div class="mobile-menu">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-content fade-up">
+
+<span>Luxury Appointment</span>
+
+<h1>Book Your Beauty Experience</h1>
+
+<p>
+Reserve your premium salon, spa or bridal appointment with our luxury beauty experts.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BOOKING -->
+
+<section>
+
+<div class="container">
+
+<div class="booking-wrapper">
+
+<!-- IMAGE -->
+
+<div class="booking-image fade-up">
+
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1974&auto=format&fit=crop">
+
+</div>
+
+<!-- FORM -->
+
+<div class="booking-form fade-up">
+
+<h2>Book Appointment</h2>
+
+<p>
+Enjoy personalized luxury salon and spa services crafted for modern beauty and wellness.
+</p>
+
+<form id="bookingForm">
+
+<div class="input-group">
+<input type="text" placeholder="Full Name" required>
+</div>
+
+<div class="input-group">
+<input type="tel" placeholder="Phone Number" required>
+</div>
+
+<div class="input-group">
+
+<select required>
+
+<option value="">Select Service</option>
+<option>Luxury Haircut</option>
+<option>Hair Spa</option>
+<option>Hydra Facial</option>
+<option>Bridal Makeup</option>
+<option>Hair Coloring</option>
+<option>Skin Treatment</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+<input type="date" required>
+</div>
+
+<div class="input-group">
+<input type="time" required>
+</div>
+
+<div class="input-group">
+<textarea placeholder="Additional Notes"></textarea>
+</div>
+
+<button type="submit" class="btn">
+Confirm Booking
+</button>
+
+<a href="https://wa.me/916296530026" class="btn whatsapp-btn-form">
+
+<i class="fa-brands fa-whatsapp"></i>
+WhatsApp
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+Appointment Booked Successfully
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-col">
+
+<h3>Élan Luxe</h3>
+
+<p>
+Luxury salon and spa experience inspired by premium international beauty brands.
+</p>
+
+</div>
+
+<div class="footer-col">
+
+<h3>Quick Links</h3>
+
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="booking.html">Booking</a>
+
+</div>
+
+<div class="footer-col">
+
+<h3>Contact</h3>
+
+<p>City Center, Durgapur</p>
+<p>+91 6296530026</p>
+<p>hello@elanluxe.com</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+© 2026 Élan Luxe Salon & Spa. All Rights Reserved.
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+
+<a href="https://wa.me/916296530026" class="whatsapp-float">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+<!-- JS -->
+
+<script>
+
+window.addEventListener('scroll',()=>{
+
+document.querySelector('.navbar').classList.toggle(
+'scrolled',
+window.scrollY>50
+);
+
+});
+
+const menu=document.querySelector('.mobile-menu');
+const nav=document.querySelector('.nav-links');
+
+menu.addEventListener('click',()=>{
+
+nav.classList.toggle('active');
+
+});
+
+/* ANIMATION */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('active');
+
+}
+
+});
+
+},{threshold:0.2});
+
+document.querySelectorAll('.fade-up').forEach(el=>{
+
+observer.observe(el);
+
+});
+
+/* FORM POPUP */
+
+const form=document.getElementById('bookingForm');
+const popup=document.getElementById('popup');
+
+form.addEventListener('submit',function(e){
+
+e.preventDefault();
+
+popup.classList.add('active');
+
+setTimeout(()=>{
+
+popup.classList.remove('active');
+
+},3000);
+
+form.reset();
+
+});
+
+</script>
+
+</body>
+</html>

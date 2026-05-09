@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Services | Élan Luxe Salon & Spa</title>
+
+<meta name="description" content="Luxury salon, spa, skincare, haircare and bridal beauty services in India.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+:root{
+--beige:#D8C3A5;
+--white:#FAF7F2;
+--cream:#F5ECE3;
+--brown:#8B6B61;
+--dark:#2E2A27;
+--gold:#C6A77D;
+--shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--white);
+color:var(--dark);
+overflow-x:hidden;
+}
+
+h1,h2,h3,h4{
+font-family:'Cormorant Garamond',serif;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1400px;
+margin:auto;
+}
+
+section{
+padding:90px 0;
+}
+
+img{
+width:100%;
+display:block;
+}
+
+a{
+text-decoration:none;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:22px 0;
+z-index:999;
+transition:0.4s;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+}
+
+.navbar.scrolled{
+background:white;
+box-shadow:0 5px 30px rgba(0,0,0,0.05);
+}
+
+.nav-wrapper{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:38px;
+font-weight:700;
+color:white;
+transition:0.4s;
+}
+
+.navbar.scrolled .logo{
+color:var(--dark);
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.nav-links a{
+color:white;
+font-size:15px;
+position:relative;
+transition:0.4s;
+}
+
+.navbar.scrolled .nav-links a{
+color:var(--dark);
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-6px;
+width:0%;
+height:1px;
+background:currentColor;
+transition:0.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.call-btn{
+padding:14px 24px;
+background:white;
+color:var(--dark);
+border-radius:50px;
+font-size:14px;
+font-weight:600;
+transition:0.4s;
+}
+
+.call-btn:hover{
+transform:translateY(-4px);
+background:var(--cream);
+}
+
+.mobile-menu{
+display:none;
+font-size:28px;
+cursor:pointer;
+color:white;
+}
+
+.navbar.scrolled .mobile-menu{
+color:var(--dark);
+}
+
+/* HERO */
+
+.hero{
+min-height:70vh;
+padding:160px 0 90px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.35)),
+url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1974&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+color:white;
+}
+
+.hero-content{
+max-width:850px;
+}
+
+.hero span{
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:14px;
+}
+
+.hero h1{
+font-size:92px;
+line-height:0.95;
+margin:25px 0;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.9;
+color:#eee;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title span{
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:14px;
+color:var(--gold);
+}
+
+.section-title h2{
+font-size:68px;
+margin-top:15px;
+}
+
+/* SERVICES */
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.service-card{
+background:white;
+border-radius:32px;
+overflow:hidden;
+box-shadow:var(--shadow);
+transition:0.5s;
+position:relative;
+}
+
+.service-card:hover{
+transform:translateY(-10px);
+}
+
+.service-image{
+overflow:hidden;
+position:relative;
+}
+
+.service-image img{
+height:340px;
+object-fit:cover;
+transition:0.7s;
+}
+
+.service-card:hover img{
+transform:scale(1.08);
+}
+
+.service-overlay{
+position:absolute;
+top:20px;
+left:20px;
+background:rgba(255,255,255,0.18);
+backdrop-filter:blur(10px);
+padding:10px 18px;
+border-radius:50px;
+color:white;
+font-size:13px;
+letter-spacing:1px;
+}
+
+.service-content{
+padding:35px;
+}
+
+.service-content h3{
+font-size:44px;
+margin-bottom:15px;
+}
+
+.service-content p{
+line-height:1.9;
+color:#666;
+margin-bottom:25px;
+}
+
+.service-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.service-price{
+font-size:34px;
+color:var(--brown);
+font-family:'Cormorant Garamond',serif;
+}
+
+.service-btn{
+padding:14px 28px;
+background:var(--dark);
+color:white;
+border-radius:50px;
+transition:0.4s;
+font-size:14px;
+}
+
+.service-btn:hover{
+background:var(--brown);
+transform:translateY(-4px);
+}
+
+/* WHY US */
+
+.why-us{
+background:var(--cream);
+}
+
+.why-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:35px;
+}
+
+.why-card{
+background:white;
+padding:45px;
+border-radius:30px;
+text-align:center;
+box-shadow:var(--shadow);
+transition:0.5s;
+}
+
+.why-card:hover{
+transform:translateY(-10px);
+}
+
+.why-card i{
+font-size:42px;
+color:var(--gold);
+margin-bottom:25px;
+}
+
+.why-card h3{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.why-card p{
+line-height:1.9;
+color:#666;
+}
+
+/* CTA */
+
+.cta-section{
+padding-top:20px;
+}
+
+.cta-box{
+background:
+linear-gradient(rgba(46,42,39,0.88),rgba(46,42,39,0.88)),
+url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1974&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+padding:90px;
+border-radius:40px;
+text-align:center;
+color:white;
+}
+
+.cta-box h2{
+font-size:74px;
+margin-bottom:20px;
+}
+
+.cta-box p{
+max-width:700px;
+margin:auto;
+line-height:1.9;
+margin-bottom:35px;
+color:#ddd;
+}
+
+.cta-btn{
+display:inline-block;
+padding:18px 36px;
+background:white;
+color:var(--dark);
+border-radius:50px;
+font-weight:600;
+transition:0.4s;
+}
+
+.cta-btn:hover{
+transform:translateY(-5px);
+}
+
+/* FOOTER */
+
+footer{
+background:#1f1b19;
+color:white;
+padding:90px 0 30px;
+margin-top:100px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer-col h3{
+font-size:34px;
+margin-bottom:20px;
+}
+
+.footer-col p,
+.footer-col a{
+color:#ccc;
+line-height:2;
+display:block;
+}
+
+.socials{
+display:flex;
+gap:15px;
+margin-top:20px;
+}
+
+.socials a{
+width:45px;
+height:45px;
+border-radius:50%;
+background:rgba(255,255,255,0.08);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+.newsletter{
+display:flex;
+margin-top:20px;
+}
+
+.newsletter input{
+flex:1;
+padding:16px;
+border:none;
+outline:none;
+border-radius:50px 0 0 50px;
+}
+
+.newsletter button{
+padding:16px 22px;
+border:none;
+background:var(--gold);
+color:white;
+border-radius:0 50px 50px 0;
+cursor:pointer;
+}
+
+.footer-bottom{
+text-align:center;
+padding-top:25px;
+border-top:1px solid rgba(255,255,255,0.08);
+color:#999;
+}
+
+/* WHATSAPP */
+
+.whatsapp-btn{
+position:fixed;
+bottom:22px;
+right:22px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:30px;
+z-index:999;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ANIMATION */
+
+.fade-up{
+opacity:0;
+transform:translateY(40px);
+transition:1s ease;
+}
+
+.fade-up.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px){
+
+.hero h1{
+font-size:72px;
+}
+
+.section-title h2{
+font-size:54px;
+}
+
+.cta-box h2{
+font-size:54px;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+position:fixed;
+top:90px;
+right:-100%;
+width:300px;
+height:100vh;
+background:white;
+flex-direction:column;
+padding:50px 40px;
+transition:0.4s;
+}
+
+.nav-links.active{
+right:0;
+}
+
+.nav-links a{
+color:var(--dark);
+}
+
+.mobile-menu{
+display:block;
+}
+
+.call-btn{
+display:none;
+}
+
+.hero{
+padding:160px 0 100px;
+}
+
+.hero h1{
+font-size:58px;
+}
+
+.section-title h2{
+font-size:42px;
+}
+
+.service-content h3{
+font-size:36px;
+}
+
+.cta-box{
+padding:60px 25px;
+}
+
+.cta-box h2{
+font-size:42px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="container nav-wrapper">
+
+<a href="index.html" class="logo">
+Élan Luxe
+</a>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="reviews.html">Reviews</a></li>
+<li><a href="booking.html">Booking</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+<a href="tel:+916296530026" class="call-btn">
++91 6296530026
+</a>
+
+<div class="mobile-menu">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-content fade-up">
+
+<span>Luxury Beauty Services</span>
+
+<h1>Premium Salon & Spa Experiences</h1>
+
+<p>
+Luxury beauty rituals crafted with elegance, precision and personalized wellness care for modern women.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title fade-up">
+
+<span>What We Offer</span>
+
+<h2>Explore Our Signature Services</h2>
+
+</div>
+
+<div class="services-grid">
+
+<!-- CARD -->
+
+<div class="service-card fade-up">
+
+<div class="service-image">
+
+<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=1974&auto=format&fit=crop">
+
+<div class="service-overlay">
+Hair Studio
+</div>
+
+</div>
+
+<div class="service-content">
+
+<h3>Hair Services</h3>
+
+<p>
+Luxury haircut, keratin, smoothening, coloring and premium hair spa therapies.
+</p>
+
+<div class="service-bottom">
+
+<div class="service-price">
+₹1,299+
+</div>
+
+<a href="hair-services.html" class="service-btn">
+Explore
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="service-card fade-up">
+
+<div class="service-image">
+
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1974&auto=format&fit=crop">
+
+<div class="service-overlay">
+Skin Therapy
+</div>
+
+</div>
+
+<div class="service-content">
+
+<h3>Skin Services</h3>
+
+<p>
+Glow facials, advanced skincare, hydra treatments and rejuvenation therapies.
+</p>
+
+<div class="service-bottom">
+
+<div class="service-price">
+₹2,499+
+</div>
+
+<a href="skin-services.html" class="service-btn">
+Explore
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="service-card fade-up">
+
+<div class="service-image">
+
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1974&auto=format&fit=crop">
+
+<div class="service-overlay">
+Bridal Studio
+</div>
+
+</div>
+
+<div class="service-content">
+
+<h3>Bridal Makeup</h3>
+
+<p>
+Luxury bridal makeup and hairstyling designed for timeless wedding beauty.
+</p>
+
+<div class="service-bottom">
+
+<div class="service-price">
+₹14,999+
+</div>
+
+<a href="bridal-makeup.html" class="service-btn">
+Explore
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="service-card fade-up">
+
+<div class="service-image">
+
+<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1974&auto=format&fit=crop">
+
+<div class="service-overlay">
+Luxury Spa
+</div>
+
+</div>
+
+<div class="service-content">
+
+<h3>Body Spa</h3>
+
+<p>
+Relaxing massage therapies and wellness rituals for emotional calm and relaxation.
+</p>
+
+<div class="service-bottom">
+
+<div class="service-price">
+₹3,999+
+</div>
+
+<a href="booking.html" class="service-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="service-card fade-up">
+
+<div class="service-image">
+
+<img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1974&auto=format&fit=crop">
+
+<div class="service-overlay">
+Luxury Nails
+</div>
+
+</div>
+
+<div class="service-content">
+
+<h3>Nail Art</h3>
+
+<p>
+Elegant nail extensions, gel polish and premium nail care experiences.
+</p>
+
+<div class="service-bottom">
+
+<div class="service-price">
+₹1,899+
+</div>
+
+<a href="booking.html" class="service-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="service-card fade-up">
+
+<div class="service-image">
+
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop">
+
+<div class="service-overlay">
+Luxury Beauty
+</div>
+
+</div>
+
+<div class="service-content">
+
+<h3>Makeup Studio</h3>
+
+<p>
+Party makeup, engagement makeup and editorial beauty styling services.
+</p>
+
+<div class="service-bottom">
+
+<div class="service-price">
+₹4,999+
+</div>
+
+<a href="booking.html" class="service-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WHY US -->
+
+<section class="why-us">
+
+<div class="container">
+
+<div class="section-title fade-up">
+
+<span>Why Choose Us</span>
+
+<h2>Luxury Beauty Beyond Expectations</h2>
+
+</div>
+
+<div class="why-grid">
+
+<div class="why-card fade-up">
+
+<i class="fa-solid fa-spa"></i>
+
+<h3>Luxury Experience</h3>
+
+<p>
+Calm spa-inspired ambience designed with premium international aesthetics.
+</p>
+
+</div>
+
+<div class="why-card fade-up">
+
+<i class="fa-solid fa-gem"></i>
+
+<h3>Premium Products</h3>
+
+<p>
+We use high-quality luxury beauty brands for long-lasting professional results.
+</p>
+
+</div>
+
+<div class="why-card fade-up">
+
+<i class="fa-solid fa-heart"></i>
+
+<h3>Personalized Care</h3>
+
+<p>
+Every beauty treatment is customized according to your style and skin needs.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta-section">
+
+<div class="container">
+
+<div class="cta-box fade-up">
+
+<h2>Book Your Luxury Beauty Session</h2>
+
+<p>
+Experience sophisticated beauty and wellness rituals crafted for elegance, confidence and emotional luxury.
+</p>
+
+<a href="booking.html" class="cta-btn">
+Book Appointment
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-col">
+
+<h3>Élan Luxe</h3>
+
+<p>
+Luxury salon and spa experience inspired by premium international beauty and wellness brands.
+</p>
+
+<div class="socials">
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-pinterest-p"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+</div>
+
+</div>
+
+<div class="footer-col">
+
+<h3>Quick Links</h3>
+
+<a href="about.html">About</a>
+<a href="gallery.html">Gallery</a>
+<a href="pricing.html">Pricing</a>
+<a href="booking.html">Booking</a>
+
+</div>
+
+<div class="footer-col">
+
+<h3>Contact Info</h3>
+
+<p>City Center, Durgapur, West Bengal</p>
+<p>+91 6296530026</p>
+<p>hello@elanluxe.com</p>
+
+</div>
+
+<div class="footer-col">
+
+<h3>Newsletter</h3>
+
+<p>
+Subscribe for exclusive beauty updates and luxury offers.
+</p>
+
+<form class="newsletter">
+
+<input type="email" placeholder="Your Email">
+
+<button type="submit">
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+© 2026 Élan Luxe Salon & Spa. All Rights Reserved.
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a href="https://wa.me/916296530026" class="whatsapp-btn">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<!-- JS -->
+
+<script>
+
+/* NAVBAR */
+
+window.addEventListener('scroll',()=>{
+
+document.querySelector('.navbar').classList.toggle(
+'scrolled',
+window.scrollY>50
+);
+
+});
+
+/* MOBILE MENU */
+
+const menu=document.querySelector('.mobile-menu');
+const nav=document.querySelector('.nav-links');
+
+menu.addEventListener('click',()=>{
+
+nav.classList.toggle('active');
+
+});
+
+/* SCROLL ANIMATION */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('active');
+
+}
+
+});
+
+},{threshold:0.2});
+
+document.querySelectorAll('.fade-up').forEach(el=>{
+
+observer.observe(el);
+
+});
+
+</script>
+
+</body>
+</html>

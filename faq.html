@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FAQ | Élan Luxe Salon & Spa</title>
+
+<meta name="description" content="Frequently asked questions about luxury salon, spa, bridal and beauty services at Élan Luxe Salon & Spa.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+:root{
+--beige:#D8C3A5;
+--white:#FAF7F2;
+--cream:#F5ECE3;
+--brown:#8B6B61;
+--dark:#2E2A27;
+--gold:#C6A77D;
+--shadow:0 20px 50px rgba(0,0,0,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--white);
+color:var(--dark);
+overflow-x:hidden;
+}
+
+h1,h2,h3,h4{
+font-family:'Cormorant Garamond',serif;
+}
+
+.container{
+width:90%;
+max-width:1300px;
+margin:auto;
+}
+
+section{
+padding:110px 0;
+}
+
+a{
+text-decoration:none;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:22px 0;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(16px);
+z-index:999;
+transition:0.4s;
+}
+
+.navbar.scrolled{
+background:white;
+box-shadow:0 5px 30px rgba(0,0,0,0.06);
+}
+
+.nav-wrapper{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:38px;
+font-weight:700;
+color:var(--dark);
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.nav-links a{
+color:var(--dark);
+position:relative;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:1px;
+background:var(--dark);
+transition:0.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.call-btn{
+padding:14px 24px;
+border-radius:50px;
+background:var(--dark);
+color:white;
+font-size:14px;
+}
+
+.mobile-menu{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+height:65vh;
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.4)),
+url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1974&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero-content{
+max-width:850px;
+}
+
+.hero span{
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:14px;
+}
+
+.hero h1{
+font-size:82px;
+line-height:1;
+margin:25px 0;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.9;
+}
+
+/* FAQ */
+
+.faq-wrapper{
+max-width:1000px;
+margin:auto;
+}
+
+.faq-item{
+background:white;
+margin-bottom:24px;
+border-radius:24px;
+overflow:hidden;
+box-shadow:var(--shadow);
+transition:0.4s;
+}
+
+.faq-question{
+padding:30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+cursor:pointer;
+}
+
+.faq-question h3{
+font-size:32px;
+font-weight:600;
+line-height:1.2;
+}
+
+.faq-question i{
+font-size:22px;
+transition:0.4s;
+color:var(--gold);
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+transition:0.5s ease;
+}
+
+.faq-answer p{
+padding:0 30px 30px;
+line-height:1.9;
+color:#666;
+font-size:16px;
+}
+
+.faq-item.active .faq-answer{
+max-height:300px;
+}
+
+.faq-item.active i{
+transform:rotate(180deg);
+}
+
+/* SUPPORT BOX */
+
+.support-box{
+margin-top:80px;
+background:var(--cream);
+padding:70px;
+border-radius:35px;
+text-align:center;
+}
+
+.support-box h2{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.support-box p{
+max-width:700px;
+margin:auto;
+line-height:1.9;
+color:#666;
+margin-bottom:35px;
+}
+
+.btn{
+display:inline-block;
+padding:18px 36px;
+background:var(--dark);
+color:white;
+border-radius:50px;
+transition:0.4s;
+}
+
+.btn:hover{
+background:var(--brown);
+transform:translateY(-4px);
+}
+
+/* FOOTER */
+
+footer{
+background:#1f1b19;
+color:white;
+padding:90px 0 30px;
+margin-top:100px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer-col h3{
+font-size:28px;
+margin-bottom:20px;
+}
+
+.footer-col a{
+display:block;
+color:#ccc;
+margin-bottom:10px;
+}
+
+.footer-col p{
+line-height:1.8;
+color:#ccc;
+}
+
+.footer-bottom{
+text-align:center;
+padding-top:25px;
+border-top:1px solid rgba(255,255,255,0.1);
+color:#999;
+}
+
+/* WHATSAPP */
+
+.whatsapp-btn{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:30px;
+z-index:999;
+}
+
+/* ANIMATION */
+
+.fade-up{
+opacity:0;
+transform:translateY(40px);
+transition:1s ease;
+}
+
+.fade-up.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.nav-links{
+position:fixed;
+top:90px;
+right:-100%;
+width:300px;
+height:100vh;
+background:white;
+flex-direction:column;
+padding:50px 40px;
+transition:0.4s;
+}
+
+.nav-links.active{
+right:0;
+}
+
+.mobile-menu{
+display:block;
+}
+
+.call-btn{
+display:none;
+}
+
+.hero h1{
+font-size:54px;
+}
+
+.faq-question h3{
+font-size:24px;
+padding-right:15px;
+}
+
+.support-box{
+padding:45px 25px;
+}
+
+.support-box h2{
+font-size:42px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="container nav-wrapper">
+
+<a href="index.html" class="logo">
+Élan Luxe
+</a>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="booking.html">Booking</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+<a href="tel:+916296530026" class="call-btn">
++91 6296530026
+</a>
+
+<div class="mobile-menu">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-content fade-up">
+
+<span>Need Assistance?</span>
+
+<h1>Frequently Asked Questions</h1>
+
+<p>
+Everything you need to know about our luxury salon, spa and bridal beauty experiences.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ SECTION -->
+
+<section>
+
+<div class="container">
+
+<div class="faq-wrapper">
+
+<!-- FAQ ITEM -->
+
+<div class="faq-item fade-up">
+
+<div class="faq-question">
+
+<h3>Do I need to book appointments in advance?</h3>
+
+<i class="fa-solid fa-chevron-down"></i>
+
+</div>
+
+<div class="faq-answer">
+
+<p>
+Yes. Advance appointments are highly recommended for bridal services, luxury facials and weekend bookings to ensure preferred time slots and personalized service.
+</p>
+
+</div>
+
+</div>
+
+<!-- FAQ ITEM -->
+
+<div class="faq-item fade-up">
+
+<div class="faq-question">
+
+<h3>Which bridal makeup brands do you use?</h3>
+
+<i class="fa-solid fa-chevron-down"></i>
+
+</div>
+
+<div class="faq-answer">
+
+<p>
+We use premium luxury beauty brands including MAC, Huda Beauty, Charlotte Tilbury, Dior, Estee Lauder and Bobbi Brown for flawless bridal finishes.
+</p>
+
+</div>
+
+</div>
+
+<!-- FAQ ITEM -->
+
+<div class="faq-item fade-up">
+
+<div class="faq-question">
+
+<h3>Are your skincare treatments suitable for sensitive skin?</h3>
+
+<i class="fa-solid fa-chevron-down"></i>
+
+</div>
+
+<div class="faq-answer">
+
+<p>
+Yes. Our skin specialists perform personalized consultations before treatments and use skin-safe professional products suitable for sensitive skin types.
+</p>
+
+</div>
+
+</div>
+
+<!-- FAQ ITEM -->
+
+<div class="faq-item fade-up">
+
+<div class="faq-question">
+
+<h3>Do you offer luxury spa memberships?</h3>
+
+<i class="fa-solid fa-chevron-down"></i>
+
+</div>
+
+<div class="faq-answer">
+
+<p>
+Yes. We provide exclusive monthly and annual memberships with premium discounts, complimentary treatments and VIP priority bookings.
+</p>
+
+</div>
+
+</div>
+
+<!-- FAQ ITEM -->
+
+<div class="faq-item fade-up">
+
+<div class="faq-question">
+
+<h3>Can bridal services be provided at wedding venues?</h3>
+
+<i class="fa-solid fa-chevron-down"></i>
+
+</div>
+
+<div class="faq-answer">
+
+<p>
+Absolutely. Our bridal artists travel across West Bengal and nearby cities for luxury destination wedding makeup and hairstyling services.
+</p>
+
+</div>
+
+</div>
+
+<!-- FAQ ITEM -->
+
+<div class="faq-item fade-up">
+
+<div class="faq-question">
+
+<h3>Do you provide consultation before hair color services?</h3>
+
+<i class="fa-solid fa-chevron-down"></i>
+
+</div>
+
+<div class="faq-answer">
+
+<p>
+Yes. Every hair coloring appointment includes consultation for tone selection, hair health analysis and maintenance guidance.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SUPPORT -->
+
+<div class="support-box fade-up">
+
+<h2>Still Have Questions?</h2>
+
+<p>
+Our luxury beauty consultants are available to help you choose the perfect salon, spa or bridal experience.
+</p>
+
+<a href="contact.html" class="btn">
+Contact Our Team
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-col">
+
+<h3>Élan Luxe</h3>
+
+<p>
+Luxury salon and spa experience inspired by premium international beauty brands.
+</p>
+
+</div>
+
+<div class="footer-col">
+
+<h3>Quick Links</h3>
+
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="booking.html">Booking</a>
+
+</div>
+
+<div class="footer-col">
+
+<h3>Contact</h3>
+
+<p>City Center, Durgapur</p>
+<p>+91 6296530026</p>
+<p>hello@elanluxe.com</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+© 2026 Élan Luxe Salon & Spa. All Rights Reserved.
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a href="https://wa.me/916296530026" class="whatsapp-btn">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+<!-- JS -->
+
+<script>
+
+window.addEventListener('scroll',()=>{
+
+document.querySelector('.navbar').classList.toggle(
+'scrolled',
+window.scrollY>50
+);
+
+});
+
+const menu=document.querySelector('.mobile-menu');
+const nav=document.querySelector('.nav-links');
+
+menu.addEventListener('click',()=>{
+
+nav.classList.toggle('active');
+
+});
+
+/* FAQ */
+
+const faqItems=document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item=>{
+
+const question=item.querySelector('.faq-question');
+
+question.addEventListener('click',()=>{
+
+item.classList.toggle('active');
+
+});
+
+});
+
+/* ANIMATION */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('active');
+
+}
+
+});
+
+},{threshold:0.2});
+
+document.querySelectorAll('.fade-up').forEach(el=>{
+
+observer.observe(el);
+
+});
+
+</script>
+
+</body>
+</html>
